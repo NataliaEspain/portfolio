@@ -1216,3 +1216,55 @@ body { top: 0 !important; }
    colaboraciones, así que cada pieza declara cuál es. */
 .spot-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .tag.kind { color: var(--gold); border-color: rgba(242, 179, 61, 0.4); letter-spacing: 0.16em; }
+
+/* ===== NICHE TERROR — ambientación de evento =====
+   Única sección con paleta propia: verde, azul y amarillo salen del flyer. */
+.nt { --slime: #5FE04A; --night: #1487D4; --caution: #FFF000; }
+.nt .sec-head h2 em { -webkit-text-stroke-color: var(--slime); }
+.nt figure { margin: 0; }
+.nt button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.nt button:focus-visible { outline: 2px solid var(--slime); outline-offset: 4px; }
+.nt figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+.nt-intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+.nt-flyer img { width: 100%; height: auto; display: block; box-shadow: 0 24px 80px rgba(20, 135, 212, 0.28); }
+.nt-text h3 { font-family: var(--font-anton), sans-serif; font-weight: 400; text-transform: uppercase;
+  font-size: clamp(32px, 4.4vw, 58px); line-height: 1; margin-bottom: 24px; text-wrap: balance; }
+.nt-text p { color: var(--muted); font-size: 17px; line-height: 1.7; max-width: 56ch; margin-bottom: 16px; }
+.nt-text p b { color: var(--paper); font-weight: 600; }
+.nt-facts { margin-top: 28px; max-width: 56ch; }
+.nt-facts div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 12px 0;
+  border-top: 1px solid rgba(95, 224, 74, 0.25); }
+.nt-facts dt { color: var(--slime); font-size: 14px; }
+.nt-facts dd { font-size: 15px; }
+
+.nt-night { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; margin: 64px 0 8px; }
+.nt-night figure:first-child { grid-column: 1 / -1; }
+.nt-night img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.nt-night figure:first-child img { aspect-ratio: 16 / 9; }
+
+.nt-clips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.nt-clip button { position: relative; }
+.nt-clip video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; background: #000; }
+.nt-toggle { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; display: grid;
+  place-items: center; border-radius: 50%; background: rgba(5, 4, 9, 0.72); color: var(--paper); }
+.nt-clip button:hover .nt-toggle { background: var(--slime); color: #050409; }
+.nt-clip figcaption b { display: block; color: var(--paper); font-size: 15px; font-weight: 600; }
+
+.nt-build { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.nt-build img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; display: block; }
+
+@media (max-width: 900px) {
+  .nt-intro { grid-template-columns: 1fr; gap: 32px; }
+  .nt-flyer { max-width: 440px; }
+  .nt-clips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .nt-night, .nt-build { grid-template-columns: 1fr; }
+}
+
+/* 10 secciones en el nav: entre 901 y 1000px el estado no entra sin partir el nombre */
+@media (max-width: 1000px) { .nav-status { display: none; } }
+/* lightbox de Niche Terror: fotos apaisadas, necesita más ancho que un post */
+.jaz-sheet.wide { width: fit-content; max-width: min(1200px, 100%); }
+.jaz-sheet.wide .jaz-stage img { width: auto; max-width: 100%; max-height: 76vh; margin: 0 auto; }

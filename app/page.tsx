@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import { ExternalLink, X, ChevronLeft, ChevronRight, Layers } from "lucide-react"
 import HeroWaves from "@/components/hero-waves"
+import NicheTerror from "@/components/niche-terror"
 
 /* ============================================================
    SLOTS DE ASSETS PENDIENTES
@@ -108,7 +109,8 @@ const HOTHOUSE_REELS: string[] = [
 
 // Estética Jaz → piezas gráficas de la campaña (public/images/jaz/*).
 // Una pieza con varios slides es un carrusel de Instagram; con uno solo, un post común.
-type JazPiece = { title: string; slides: string[] }
+// `eyebrow` y `start` los usa la galería de Niche Terror, que abre este mismo lightbox.
+type JazPiece = { title: string; slides: string[]; eyebrow?: string; start?: number }
 const JAZ_PIECES: JazPiece[] = [
   {
     title: "Piel más firme y tonificada — Hidroxilift",
@@ -142,6 +144,7 @@ const JAZ_PIECES: JazPiece[] = [
 const SECTIONS = [
   { id: "work", label: "WORK", short: "Selected work" },
   { id: "ai", label: "AI", short: "Generative AI" },
+  { id: "events", label: "EVENTS", short: "Event design" },
   { id: "motion", label: "MOTION", short: "Motion" },
   // El 3D vive dentro de la sección Motion (después de Client work), pero tiene
   // entrada propia en el nav: es un cuerpo de trabajo, no una pieza suelta.
@@ -1062,7 +1065,7 @@ function SliderModal({ work, onClose }: { work: Work; onClose: () => void }) {
 
 // Lightbox de las piezas de Estética Jaz: carruseles de Instagram y posts sueltos
 function JazModal({ piece, onClose }: { piece: JazPiece; onClose: () => void }) {
-  const [i, setI] = useState(0)
+  const [i, setI] = useState(piece.start ?? 0)
   const total = piece.slides.length
 
   useEffect(() => {
@@ -1082,10 +1085,10 @@ function JazModal({ piece, onClose }: { piece: JazPiece; onClose: () => void }) 
 
   return (
     <div className="jaz-modal" onClick={onClose}>
-      <div className="jaz-sheet" onClick={(e) => e.stopPropagation()}>
+      <div className={`jaz-sheet${piece.eyebrow ? " wide" : ""}`} onClick={(e) => e.stopPropagation()}>
         <header className="jaz-head">
           <div>
-            <span className="eyebrow">// ESTÉTICA JAZ · {total > 1 ? "CARRUSEL" : "POST"}</span>
+            <span className="eyebrow">{piece.eyebrow ?? `// ESTÉTICA JAZ · ${total > 1 ? "CARRUSEL" : "POST"}`}</span>
             <h3>{piece.title}</h3>
           </div>
           <button className="jaz-x" onClick={onClose} aria-label="Close">
@@ -1958,6 +1961,9 @@ export default function Portfolio() {
           </div>
         </div>
       </section>
+
+      {/* NICHE TERROR — ambientación de evento */}
+      <NicheTerror onOpen={(gallery, start) => setJazPiece({ ...gallery, start })} />
 
       {/* MOTION — con el Módulo Sanitario como pieza destacada */}
       <section id="motion" className="wrap">
